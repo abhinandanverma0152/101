@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Career Roadmaps — PathFinder</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .roadmap-wrap { max-width:900px;margin:30px auto;padding:24px;background:#fff;border-radius:12px;box-shadow:0 8px 30px rgba(0,0,0,0.08);}
+    .roadmap-card { margin:16px 0;padding:16px;border-left:6px solid #4F46E5;background:#f9f9ff;border-radius:8px;}
+    .roadmap-card h3 { margin:0 0 10px; }
+    .highlight { border-color:#10b981; background:#ecfdf5; }
+    .step-list { padding-left:20px; }
+  </style>
+</head>
+<body>
+    <header style="background:#4F46E5;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;">
+  <h2 style="margin:0;">Career Roadmaps</h2>
+  <div style="display:flex;gap:10px;">
+    <button onclick="history.back()" style="background:#fff;color:#4F46E5;padding:6px 12px;border:none;border-radius:8px;cursor:pointer;">⬅ Back</button>
+    <a href="index.html" style="background:#fff;color:#4F46E5;padding:6px 12px;border-radius:8px;text-decoration:none;">🏠 Home</a>
+  </div>
+</header>
+
+  <header style="background:#4F46E5;color:#fff;padding:12px 20px;text-align:center;">
+    <h2>Career Roadmaps</h2>
+  </header>
+
+  <div class="roadmap-wrap" id="roadmapContainer">
+    <!-- JS will populate recommended roadmaps -->
+  </div>
+
+  <script>
+    const roadmapData = {
+      "Engineering / Practical Trades": [
+        "Learn basic programming (C / Python)",
+        "Understand electronics & mechanics basics",
+        "Do 1–2 hands-on projects (IoT, mini robots)",
+        "Apply for internships / apprenticeships"
+      ],
+      "Research / Data Science / Engineering": [
+        "Focus on Math (Statistics, Linear Algebra)",
+        "Learn Python & libraries (NumPy, Pandas)",
+        "Do Kaggle or data analysis projects",
+        "Prepare for MS/PhD entrance exams if higher studies"
+      ],
+      "Design / Media / Creative Arts": [
+        "Learn UI/UX tools (Figma, Canva, Photoshop)",
+        "Create a portfolio (3–4 designs)",
+        "Freelance small gigs for experience",
+        "Learn video editing / animation (optional)"
+      ],
+      "Teaching / Social Work / HR": [
+        "Develop communication skills",
+        "Learn educational tools & soft skills",
+        "Take volunteer teaching experience",
+        "Prepare for B.Ed/M.Ed (if going into teaching)"
+      ],
+      "Business / Entrepreneurship / Management": [
+        "Read about startups & business models",
+        "Learn finance basics, digital marketing",
+        "Create small business plan & MVP",
+        "Network with mentors, join startup events"
+      ],
+      "Accounting / Admin / Data Analysis": [
+        "Learn MS Excel / Google Sheets deeply",
+        "Understand basic accounting principles",
+        "Take course on Power BI / SQL",
+        "Work on data cleaning and reporting projects"
+      ],
+      "Data Science / Analytics / Finance": [
+        "Practice aptitude + quant regularly",
+        "Master Excel, SQL, Python",
+        "Do 3 mini analytics projects",
+        "Explore finance domain knowledge"
+      ],
+      "Algorithms / Competitive Programming / Research": [
+        "Master DSA (arrays, graphs, DP)",
+        "Solve 200+ LeetCode problems",
+        "Participate in hackathons / ICPC",
+        "Learn research paper basics (if going for research)"
+      ],
+      "Management / Product / Team Lead roles": [
+        "Learn leadership & team management basics",
+        "Read about Agile & Scrum",
+        "Practice public speaking",
+        "Do small leadership roles in college events"
+      ],
+      "UI/UX / Design / Content Creation": [
+        "Learn design thinking",
+        "Master Figma / Adobe XD",
+        "Create 5 portfolio projects",
+        "Apply for design internships"
+      ],
+      "Software Development / Engineering": [
+        "Learn one full tech stack (MERN/Java Spring)",
+        "Build 3 real-world projects",
+        "Practice DSA regularly",
+        "Apply for internships / open source"
+      ],
+      "Higher Studies / Research / MSc / MS": [
+        "Prepare for entrance exams (GATE, GRE, etc.)",
+        "Research about universities",
+        "Work under a professor as RA/TA",
+        "Publish a paper if possible"
+      ]
+    };
+
+    function renderRoadmaps() {
+      const container = document.getElementById('roadmapContainer');
+      container.innerHTML = '';
+      // Get stored recommendation from quiz
+      const saved = localStorage.getItem('pf_assessment');
+      let recommended = [];
+      if(saved){
+        try {
+          const data = JSON.parse(saved);
+          // Extract interest scores and find top bucket
+          if(data.interestScores){
+            const sorted = Object.entries(data.interestScores).sort((a,b)=>b[1]-a[1]);
+            recommended = sorted.slice(0,2).map(([k])=> k);
+          }
+        } catch(e){ console.warn('Could not parse saved data'); }
+      }
+
+      // if no recommended, show all
+      const keys = Object.keys(roadmapData);
+      keys.forEach(key=>{
+        const card = document.createElement('div');
+        card.className = 'roadmap-card';
+        if(recommended.some(r=> key.toLowerCase().includes(r))) card.classList.add('highlight');
+
+        const title = document.createElement('h3');
+        title.textContent = key;
+        card.appendChild(title);
+
+        const ul = document.createElement('ul');
+        ul.className = 'step-list';
+        roadmapData[key].forEach(step=>{
+          const li = document.createElement('li');
+          li.textContent = step;
+          ul.appendChild(li);
+        });
+        card.appendChild(ul);
+        container.appendChild(card);
+      });
+    }
+
+    renderRoadmaps();
+  </script>
+</body>
+</html>

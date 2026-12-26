@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Top Colleges</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+  <!-- ✅ Header (Navigation Bar) -->
+  <header >
+    <h1 style="color: whitesmoke;">Career PathFinder</h1>
+    <nav style=" margin-left: 800px; margin-bottom: 70px; margin-top: -50px;">
+      <div style="display: flex;justify-content: space-around;">
+      <a href="index.html" style="background-color: aliceblue; height: 30px; width: 50px; border-radius: 20%; color: black;">Home</a>
+      <a href="colleges.html" class="active"style="background-color: aliceblue; height: 30px; width: 70px; border-radius: 20%; color: black;">Colleges</a>
+      <a href="dashboard.html"style="background-color: aliceblue; height: 30px; width: 85px; border-radius: 20%; color: black;">Dashboard</a>
+      <a href="roadmaps.html"style="background-color: aliceblue; height: 30px; width: 85px; border-radius: 20%; color: black;">Roadmaps</a>
+      <a href="internships.html"style="background-color: aliceblue; height: 30px; width: 85px; border-radius: 20%; color: black;">Internships</a>
+      <a href="workshops.html"style="background-color: aliceblue; height: 30px; width: 85px; border-radius: 20%; color: black;">Workshops</a></nav>div>
+    </nav>
+  </header>
+
+  <!-- ✅ Main Content -->
+  <div class="container">
+    <h1>Explore Top Colleges 🎓</h1>
+
+    <!-- ✅ Search Bar -->
+    <div class="search-container">
+      <input type="text" id="searchInput" placeholder="🔍 Search colleges...">
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="engineering">Engineering</option>
+        <option value="management">Management</option>
+        <option value="medical">Medical</option>
+        <option value="law">Law</option>
+      </select>
+    </div>
+
+    <!-- ✅ No Results Message -->
+    <div id="noResults" class="no-results">No Results Found 😕</div>
+
+    <!-- ✅ College Cards Grid -->
+    <div class="card-grid" id="collegeList">
+      <div class="card" data-category="engineering">
+        <i class="fas fa-university"></i>
+        <h3>IIT Bombay</h3>
+        <p>Premier engineering institute offering AI & Data Science programs.</p>
+      </div>
+
+      <div class="card" data-category="engineering">
+        <i class="fas fa-university"></i>
+        <h3>NIT Trichy</h3>
+        <p>Top-ranked NIT with excellent placement opportunities.</p>
+      </div>
+
+
+      <div class="card" data-category="engineering">
+        <i class="fas fa-university"></i>
+        <h3>NITRA Technical Campus</h3>
+        <p>Centre of Microfabrication and Research and Development in textile fields.</p>
+      </div>
+
+      <div class="card" data-category="engineering">
+        <i class="fas fa-university"></i>
+        <h3>Dronacharya Engineering College</h3>
+        <p>A hub of engineering excellence and transformative education.</p>
+      </div>
+
+      <div class="card" data-category="management">
+        <i class="fas fa-briefcase"></i>
+        <h3>IIM Ahmedabad</h3>
+        <p>World-class MBA college with strong alumni network.</p>
+      </div>
+
+      <div class="card" data-category="medical">
+        <i class="fas fa-user-md"></i>
+        <h3>AIIMS Delhi</h3>
+        <p>India's top medical institute for MBBS & research.</p>
+      </div>
+
+      <div class="card" data-category="law">
+        <i class="fas fa-balance-scale"></i>
+        <h3>NLU Bangalore</h3>
+        <p>Best law school in India with global exposure.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Footer -->
+  <footer>
+    <p>© 2025 Career PathFinder | Designed by Ashu 🚀</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

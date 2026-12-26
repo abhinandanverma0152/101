@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Career Assessment — PathFinder</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+  <style>
+    /* Small local styles for quiz layout (you already have global styles in style.css) */
+    .quiz-wrap { max-width:900px; margin:30px auto; background: #fff; padding:24px; border-radius:12px; box-shadow:0 8px 30px rgba(0,0,0,0.08);}
+    .step { display:none; }
+    .step.active { display:block; }
+    .question { margin:14px 0; padding:12px; border-radius:8px; background:#f7f9fc; }
+    .options { display:flex; flex-direction:column; gap:8px; margin-top:8px; }
+    .btn-row { display:flex; justify-content:space-between; margin-top:18px; gap:10px; flex-wrap:wrap; }
+    .btn { padding:10px 16px; border-radius:8px; border:none; cursor:pointer; font-weight:600; }
+    .btn-primary { background:#4F46E5; color:#fff; }
+    .btn-ghost { background:transparent; border:1px solid #ddd; }
+    .progress { height:10px; background:#eee; border-radius:10px; overflow:hidden; margin-bottom:18px; }
+    .progress > div { height:100%; background: linear-gradient(90deg,#4F46E5,#7C3AED); width:0%; transition:width .3s ease; }
+    .result-card { text-align:left; background:#fff; padding:18px; border-radius:10px; box-shadow:0 6px 18px rgba(0,0,0,0.06); }
+    .tag { display:inline-block; background:#eef2ff; color:#3c2fbd; padding:6px 10px; border-radius:20px; font-weight:600; margin-right:8px; font-size:14px;}
+    ul.reco { margin-top:12px; padding-left:18px; color:#333; }
+    .smallmuted { color:#666; font-size:13px; margin-top:6px; }
+    @media(max-width:620px){ .btn-row{flex-direction:column-reverse;} .search-container input{width:100%} }
+  </style>
+  <header style="background:#4F46E5;color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;">
+  <h2>Career Quiz</h2>
+  <a href="index.html" style="background:#fff;color:#4F46E5;padding:6px 12px;border-radius:8px;text-decoration:none;font-weight:bold;">🏠 Home</a>
+</header>
+
+</head>
+<body>
+  <header style="background:#4F46E5;color:#fff;padding:12px 20px;text-align:center;">
+    <h2 style="margin:0">PathFinder — Career Assessment</h2>
+  </header>
+
+  <div class="quiz-wrap">
+    <div class="progress"><div id="progBar"></div></div>
+
+    <!-- STEP 1: Interest Inventory (RIASEC style) -->
+    <div class="step active" data-step="1" id="step1">
+      <h3>Section 1 — Interest (Choose what you prefer)</h3>
+      <p class="smallmuted">For each statement choose the option that matches you best (Strongly Agree → Strongly Disagree).</p>
+
+      <div class="question">
+        <label><strong>1.</strong> I enjoy building or fixing things (machines, gadgets, practical tasks).</label>
+        <div class="options">
+          <label><input type="radio" name="i1" value="realistic_5"> Strongly agree</label>
+          <label><input type="radio" name="i1" value="realistic_4"> Agree</label>
+          <label><input type="radio" name="i1" value="realistic_3"> Neutral</label>
+          <label><input type="radio" name="i1" value="realistic_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>2.</strong> I like solving puzzles, research problems and analyzing data.</label>
+        <div class="options">
+          <label><input type="radio" name="i2" value="investigative_5"> Strongly agree</label>
+          <label><input type="radio" name="i2" value="investigative_4"> Agree</label>
+          <label><input type="radio" name="i2" value="investigative_3"> Neutral</label>
+          <label><input type="radio" name="i2" value="investigative_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>3.</strong> I enjoy creating art, writing, music, or design work.</label>
+        <div class="options">
+          <label><input type="radio" name="i3" value="artistic_5"> Strongly agree</label>
+          <label><input type="radio" name="i3" value="artistic_4"> Agree</label>
+          <label><input type="radio" name="i3" value="artistic_3"> Neutral</label>
+          <label><input type="radio" name="i3" value="artistic_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>4.</strong> I feel motivated when I teach, counsel or help others learn.</label>
+        <div class="options">
+          <label><input type="radio" name="i4" value="social_5"> Strongly agree</label>
+          <label><input type="radio" name="i4" value="social_4"> Agree</label>
+          <label><input type="radio" name="i4" value="social_3"> Neutral</label>
+          <label><input type="radio" name="i4" value="social_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>5.</strong> I like planning, persuading people or starting new initiatives/business activities.</label>
+        <div class="options">
+          <label><input type="radio" name="i5" value="enterprising_5"> Strongly agree</label>
+          <label><input type="radio" name="i5" value="enterprising_4"> Agree</label>
+          <label><input type="radio" name="i5" value="enterprising_3"> Neutral</label>
+          <label><input type="radio" name="i5" value="enterprising_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>6.</strong> I prefer structured tasks, working with data, records and systems.</label>
+        <div class="options">
+          <label><input type="radio" name="i6" value="conventional_5"> Strongly agree</label>
+          <label><input type="radio" name="i6" value="conventional_4"> Agree</label>
+          <label><input type="radio" name="i6" value="conventional_3"> Neutral</label>
+          <label><input type="radio" name="i6" value="conventional_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="toStep2">Next → Aptitude</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Aptitude (short numeric/logic) -->
+    <div class="step" data-step="2" id="step2">
+      <h3>Section 2 — Aptitude (Quick)</h3>
+      <p class="smallmuted">These are short items — answer honestly.</p>
+
+      <div class="question">
+        <label><strong>7.</strong> A train covers 120 km in 2 hours. What is its speed?</label>
+        <div class="options">
+          <label><input type="radio" name="a1" value="quant_5"> 60 km/h</label>
+          <label><input type="radio" name="a1" value="quant_1"> 120 km/h</label>
+          <label><input type="radio" name="a1" value="quant_3"> 30 km/h</label>
+          <label><input type="radio" name="a1" value="quant_2"> 45 km/h</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>8.</strong> Which is next: 3, 6, 12, 24, ?</label>
+        <div class="options">
+          <label><input type="radio" name="a2" value="quant_5"> 48</label>
+          <label><input type="radio" name="a2" value="quant_1"> 36</label>
+          <label><input type="radio" name="a2" value="quant_3"> 30</label>
+          <label><input type="radio" name="a2" value="quant_2"> 72</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>9.</strong> Logical: If all A are B, and some B are C, then:</label>
+        <div class="options">
+          <label><input type="radio" name="a3" value="logic_5"> Some A may be C</label>
+          <label><input type="radio" name="a3" value="logic_1"> No A can be C</label>
+          <label><input type="radio" name="a3" value="logic_3"> All A are C</label>
+          <label><input type="radio" name="a3" value="logic_2"> Cannot determine</label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="backTo1">← Back</button>
+        <button class="btn btn-ghost" id="toStep3">Next → Personality</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Personality / Working Style -->
+    <div class="step" data-step="3" id="step3">
+      <h3>Section 3 — Working style & personality</h3>
+      <p class="smallmuted">Choose how much you agree with statements.</p>
+
+      <div class="question">
+        <label><strong>10.</strong> I feel energized by solving technical problems (coding, math).</label>
+        <div class="options">
+          <label><input type="radio" name="p1" value="skill_dev_5"> Strongly agree</label>
+          <label><input type="radio" name="p1" value="skill_dev_3"> Somewhat agree</label>
+          <label><input type="radio" name="p1" value="skill_dev_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>11.</strong> I enjoy leading teams and motivating people.</label>
+        <div class="options">
+          <label><input type="radio" name="p2" value="skill_lead_5"> Strongly agree</label>
+          <label><input type="radio" name="p2" value="skill_lead_3"> Somewhat agree</label>
+          <label><input type="radio" name="p2" value="skill_lead_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>12.</strong> I prefer creative tasks (design, writing) over repetitive work.</label>
+        <div class="options">
+          <label><input type="radio" name="p3" value="skill_creative_5"> Strongly agree</label>
+          <label><input type="radio" name="p3" value="skill_creative_3"> Somewhat agree</label>
+          <label><input type="radio" name="p3" value="skill_creative_1"> Disagree</label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="backTo2">← Back</button>
+        <button class="btn btn-ghost" id="toStep4">Next → Goals</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Career Goals -->
+    <div class="step" data-step="4" id="step4">
+      <h3>Section 4 — Your Goals</h3>
+
+      <div class="question">
+        <label><strong>13.</strong> What do you plan after current studies?</label>
+        <div class="options">
+          <label><input type="radio" name="g1" value="goal_job"> Start Job</label>
+          <label><input type="radio" name="g1" value="goal_higher"> Higher studies (M.Tech/MBA/MS/PhD)</label>
+          <label><input type="radio" name="g1" value="goal_entre"> Start own business / startup</label>
+          <label><input type="radio" name="g1" value="goal_teach"> Teaching / Academia</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <label><strong>14.</strong> Which environment do you prefer?</label>
+        <div class="options">
+          <label><input type="radio" name="g2" value="env_office"> Office / Tech company</label>
+          <label><input type="radio" name="g2" value="env_field"> Field / Practical work</label>
+          <label><input type="radio" name="g2" value="env_academia"> Research / Academia</label>
+          <label><input type="radio" name="g2" value="env_freelance"> Freelance / Flexible</label>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="backTo3">← Back</button>
+        <button class="btn btn-primary" id="finishTest">Finish & See Recommendation</button>
+      </div>
+    </div>
+
+    <!-- STEP 5: Result -->
+    <div class="step" data-step="5" id="step5">
+      <h3>Your Personalized Career Recommendation</h3>
+      <div id="resultArea" class="result-card">
+        <!-- JS will populate results here -->
+      </div>
+
+      <div style="margin-top:16px;">
+        <button class="btn btn-ghost" id="retake">Retake Test</button>
+        <a href="roadmaps.html" class="btn btn-primary" id="viewRoadmap">Explore Roadmaps</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ---------- Navigation & progress ----------
+    const steps = Array.from(document.querySelectorAll('.step'));
+    let currentStep = 1;
+    const progBar = document.getElementById('progBar');
+    function showStep(n){
+      steps.forEach(s => s.classList.remove('active'));
+      const el = document.querySelector('.step[data-step=\"'+n+'\"]');
+      if(el) el.classList.add('active');
+      currentStep = n;
+      const pct = Math.round(((n-1)/(steps.length-1))*100);
+      progBar.style.width = pct + '%';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    // nav buttons
+    document.getElementById('toStep2').addEventListener('click', ()=> showStep(2));
+    document.getElementById('backTo1').addEventListener('click', ()=> showStep(1));
+    document.getElementById('toStep3').addEventListener('click', ()=> showStep(3));
+    document.getElementById('backTo2').addEventListener('click', ()=> showStep(2));
+    document.getElementById('toStep4').addEventListener('click', ()=> showStep(4));
+    document.getElementById('backTo3').addEventListener('click', ()=> showStep(3));
+    document.getElementById('retake').addEventListener('click', ()=> {
+      // clear choices
+      document.querySelectorAll('input[type=\"radio\"]').forEach(i=> i.checked=false);
+      document.getElementById('resultArea').innerHTML = '';
+      showStep(1);
+    });
+
+    // ---------- Scoring helpers ----------
+    function addScore(obj, key, value){
+      if(!obj[key]) obj[key]=0;
+      obj[key]+=value;
+    }
+
+    function parseChoiceValue(val){
+      // value like "realistic_5" or "quant_5" or "skill_dev_5"
+      if(!val) return null;
+      const parts = val.split('_');
+      if(parts.length<2) return null;
+      const key = parts.slice(0, parts.length-1).join('_'); // realistic, quant, skill_dev etc
+      const score = parseInt(parts[parts.length-1]) || 0;
+      return { key, score };
+    }
+
+    // ---------- Final calculation ----------
+    document.getElementById('finishTest').addEventListener('click', ()=> {
+      // Collect answers
+      const interestKeys = ['i1','i2','i3','i4','i5','i6'];
+      const aptitudeKeys = ['a1','a2','a3'];
+      const personalityKeys = ['p1','p2','p3'];
+      const goalsKeys = ['g1','g2'];
+
+      const interestScores = {}; // realistic,investigative,artistic,social,enterprising,conventional
+      const skillScores = {}; // quant, logic etc
+      const personalityScores = {}; // skill_dev, skill_lead, skill_creative
+      const goals = {};
+
+      // interest
+      interestKeys.forEach(k=>{
+        const val = document.querySelector('input[name=\"'+k+'\"]:checked')?.value;
+        const parsed = parseChoiceValue(val);
+        if(parsed) addScore(interestScores, parsed.key, parsed.score);
+      });
+
+      // aptitude
+      aptitudeKeys.forEach(k=>{
+        const val = document.querySelector('input[name=\"'+k+'\"]:checked')?.value;
+        const parsed = parseChoiceValue(val);
+        if(parsed) addScore(skillScores, parsed.key, parsed.score);
+      });
+
+      // personality
+      personalityKeys.forEach(k=>{
+        const val = document.querySelector('input[name=\"'+k+'\"]:checked')?.value;
+        const parsed = parseChoiceValue(val);
+        if(parsed) addScore(personalityScores, parsed.key, parsed.score);
+      });
+
+      // goals
+      goalsKeys.forEach(k=>{
+        const val = document.querySelector('input[name=\"'+k+'\"]:checked')?.value;
+        if(val) goals[k]=val;
+      });
+
+      // derive recommendations
+      // Map interest keys to career buckets
+      const bucketMap = {
+        realistic: 'Engineering / Practical Trades',
+        investigative: 'Research / Data Science / Engineering',
+        artistic: 'Design / Media / Creative Arts',
+        social: 'Teaching / Social Work / HR',
+        enterprising: 'Business / Entrepreneurship / Management',
+        conventional: 'Accounting / Admin / Data Analysis'
+      };
+
+      // find top 2 interest dimensions
+      const interestSorted = Object.entries(interestScores).sort((a,b)=> b[1]-a[1]);
+      const topInterests = interestSorted.slice(0,3).filter(([k,v])=> v>0).map(([k])=> k);
+
+      // determine strong skills
+      const skillSorted = Object.entries(skillScores).sort((a,b)=> b[1]-a[1]);
+      const topSkills = skillSorted.slice(0,2).filter(([k,v])=> v>0).map(([k])=> k);
+
+      // personality strengths
+      const persSorted = Object.entries(personalityScores).sort((a,b)=> b[1]-a[1]);
+      const topPers = persSorted.slice(0,2).filter(([k,v])=> v>0).map(([k])=> k);
+
+      // Build a recommended list (combine interest buckets + skills)
+      const recSet = new Set();
+      topInterests.forEach(i=>{
+        const base = i.split('_')[0]; // interest values like 'realistic'
+        if(bucketMap[base]) recSet.add(bucketMap[base]);
+      });
+
+      // Add skill-based suggestions
+      topSkills.forEach(s=>{
+        if(s.startsWith('quant')) recSet.add('Data Science / Analytics / Finance');
+        if(s.startsWith('logic')) recSet.add('Algorithms / Competitive Programming / Research');
+      });
+
+      // personality add-ons
+      topPers.forEach(p=>{
+        if(p.includes('lead')) recSet.add('Management / Product / Team Lead roles');
+        if(p.includes('creative')) recSet.add('UI/UX / Design / Content Creation');
+        if(p.includes('dev')) recSet.add('Software Development / Engineering');
+      });
+
+      // if no selection fallback: check goals
+      if(recSet.size===0){
+        // fallback mapping
+        if(goals['g1']==='goal_higher') recSet.add('Higher Studies / Research / MSc / MS');
+        else if(goals['g1']==='goal_teach') recSet.add('Teaching / Academia');
+        else recSet.add('General: Explore Fundamentals (Programming / Communication)');
+      }
+
+      // Prepare final result HTML
+      const resultArea = document.getElementById('resultArea');
+      resultArea.innerHTML = ''; // clear
+      const pf = document.createElement('div');
+
+      // Overall short summary
+      const topInterestNames = topInterests.map(t=> t.split('_')[0]).join(', ') || 'Not enough data';
+      pf.innerHTML += `<p><strong>Top interest areas:</strong> ${topInterestNames}</p>`;
+      pf.innerHTML += `<p><strong>Top skills detected:</strong> ${topSkills.map(s=>s.split('_')[0]).join(', ') || '—'}</p>`;
+      pf.innerHTML += `<h4>Recommended Fields</h4>`;
+
+      const list = document.createElement('ul');
+      list.className = 'reco';
+      Array.from(recSet).forEach(r=>{
+        const li = document.createElement('li');
+        li.textContent = r;
+        list.appendChild(li);
+      });
+      pf.appendChild(list);
+
+      // Suggested next steps (roadmap buttons)
+      pf.innerHTML += `<h4 style="margin-top:12px">Suggested next steps</h4>`;
+      const steps = document.createElement('ol');
+      steps.innerHTML = `
+        <li>Take focused beginner course in top recommended field (e.g., Web dev / Data Science / Design).</li>
+        <li>Build 2 small projects & create a portfolio.</li>
+        <li>Apply for internships or research assistant roles.</li>
+      `;
+      pf.appendChild(steps);
+
+      // Save result to localStorage (optional)
+      const saveObj = { interestScores, skillScores, personalityScores, goals: goals, timestamp: new Date().toISOString() };
+      localStorage.setItem('pf_assessment', JSON.stringify(saveObj));
+
+      resultArea.appendChild(pf);
+      showStep(5);
+    });
+
+    // Initialize: showStep(1) already set by default
+    showStep(1);
+  </script>
+</body>
+</html>
